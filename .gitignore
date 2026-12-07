@@ -44,3 +44,6 @@ Thumbs.db
 !/.obsidian/plugins/autoicons/data.json
 !/.obsidian/plugins/colored-file-names/data.json
 !/.obsidian/plugins/hybrid-line-numbers/data.json
+
+# Переносимое расписание Obsidian Git. Авторизация Git настраивается на устройстве.
+!/.obsidian/plugins/obsidian-git/data.json
