@@ -1,7 +1,46 @@
-.obsidian/
+# Локальные и системные файлы
 .DS_Store
+Thumbs.db
 .trash/
 .env
 .env.*
 *.pem
 *.key
+*.p12
+*.pfx
+.ssh/
+.git-credentials
+
+# Obsidian: разрешены только переносимые настройки и оформление.
+/.obsidian/*
+!/.obsidian/app.json
+!/.obsidian/appearance.json
+!/.obsidian/community-plugins.json
+!/.obsidian/core-plugins.json
+!/.obsidian/graph.json
+!/.obsidian/types.json
+!/.obsidian/hotkeys.json
+!/.obsidian/snippets/
+/.obsidian/snippets/*
+!/.obsidian/snippets/*.css
+!/.obsidian/themes/
+/.obsidian/themes/*
+!/.obsidian/themes/*/
+/.obsidian/themes/*/*
+!/.obsidian/themes/*/theme.css
+!/.obsidian/themes/*/manifest.json
+
+# Установленные сборки плагинов. Закрытые данные и кеши исключены по умолчанию.
+!/.obsidian/plugins/
+/.obsidian/plugins/*
+!/.obsidian/plugins/*/
+/.obsidian/plugins/*/*
+!/.obsidian/plugins/*/main.js
+!/.obsidian/plugins/*/manifest.json
+!/.obsidian/plugins/*/styles.css
+!/.obsidian/plugins/obsidian-git/obsidian_askpass.sh
+
+# Проверенные настройки навигации и оформления
+!/.obsidian/plugins/autoicons/data.json
+!/.obsidian/plugins/colored-file-names/data.json
+!/.obsidian/plugins/hybrid-line-numbers/data.json

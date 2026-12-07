@@ -1,0 +1,72 @@
+{
+  "palette": [
+    {
+      "id": "red",
+      "name": "Red",
+      "value": "#e03131"
+    },
+    {
+      "id": "orange",
+      "name": "Orange",
+      "value": "#f08c00"
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow",
+      "value": "#e8b100"
+    },
+    {
+      "id": "green",
+      "name": "Green",
+      "value": "#2f9e44"
+    },
+    {
+      "id": "blue",
+      "name": "Blue",
+      "value": "#1971c2"
+    },
+    {
+      "id": "purple",
+      "name": "Purple",
+      "value": "#9c36b5"
+    },
+    {
+      "id": "learning-en",
+      "name": "Английский",
+      "value": "#7032c6",
+      "darkValue": "#bc91ff"
+    },
+    {
+      "id": "learning-1c",
+      "name": "1С",
+      "value": "#a94309",
+      "darkValue": "#ff9954"
+    }
+  ],
+  "assignments": [
+    {
+      "path": "Английский",
+      "colorId": "learning-en",
+      "recursive": true
+    },
+    {
+      "path": "Английский.md",
+      "colorId": "learning-en"
+    },
+    {
+      "path": "1С",
+      "colorId": "learning-1c",
+      "recursive": true
+    },
+    {
+      "path": "1С.md",
+      "colorId": "learning-1c"
+    }
+  ],
+  "folderStyle": "text",
+  "fileStyle": "text",
+  "boldFolders": false,
+  "adjustColors": true,
+  "backgroundOpacity": 10,
+  "settingsFile": "colored-file-names.json"
+}

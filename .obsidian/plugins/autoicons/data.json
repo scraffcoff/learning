@@ -1,0 +1,31 @@
+{
+  "frontmatterEnabled": true,
+  "frontmatterProperty": "icon",
+  "typeIconsEnabled": true,
+  "activeIconStyle": "lucide",
+  "folderIconEnabled": true,
+  "folderIcon": "lucide-folder",
+  "noteIconEnabled": true,
+  "noteIcon": "lucide-file-text",
+  "rules": [],
+  "customIcons": {
+    "Английский": "lucide-languages",
+    "Английский.md": "lucide-languages",
+    "1С": "lucide-boxes",
+    "1С.md": "lucide-boxes",
+    "Английский/Грамматика": "lucide-book-open",
+    "Английский/Грамматика/Времена": "lucide-clock",
+    "Английский/Разговорная речь": "lucide-messages-square",
+    "Английский/Иллюстрации": "lucide-images",
+    "1С/Курс": "lucide-graduation-cap",
+    "1С/Справочник": "lucide-book-marked",
+    "1С/Техника": "lucide-wrench",
+    "1С/Assets": "lucide-paperclip"
+  },
+  "colorfulIconsEnabled": false,
+  "colorPalette": [],
+  "tabIconsEnabled": false,
+  "inlineTitleIconsEnabled": false,
+  "linkIconsEnabled": false,
+  "iconSize": 16
+}
