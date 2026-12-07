@@ -1,0 +1,7 @@
+.obsidian/
+.DS_Store
+.trash/
+.env
+.env.*
+*.pem
+*.key
