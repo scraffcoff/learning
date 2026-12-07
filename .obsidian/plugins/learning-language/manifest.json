@@ -1,0 +1,9 @@
+{
+  "id": "learning-language",
+  "name": "Learning Language",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Switch between the local Russian and English editions of a lesson.",
+  "author": "scraffcoff",
+  "isDesktopOnly": false
+}
