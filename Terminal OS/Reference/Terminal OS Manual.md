@@ -7,10 +7,12 @@
 
 1. Choose the **Herdr** tab. Press `Ctrl+B c` for a fresh shell tab. For a dedicated project workspace use `Ctrl+B Shift+N` instead. Run `desk /path/to/project` with your project directory, or run `desk` if your shell is already there. Quote paths containing spaces.
 2. In the upper-left editor press `Space f`, type part of a filename, and press `Enter`. Use `Space /` to find text. If the tree takes too much room, press `Space e`.
-3. Press `Ctrl+B l` to focus the right shell. Check `pwd` and `git status --short --branch`. Start `codex` or `claude` and type the task. No agent starts automatically.
-4. Press `Ctrl+B h` to return left. Use `Ctrl+B a` to find an agent, then `Ctrl+B z` to enlarge its pane. Repeat the zoom shortcut to restore the layout.
-5. Press `Ctrl+B g` for `Lazygit`. Inspect the affected paths. Use `Esc` to dismiss a dialog and `q` to return. The first run can show a welcome screen.
-6. Focus the lower-left shell with `Ctrl+B j` from the editor. Run the repository’s checks. Use `Ctrl+B k` to go back up.
+3. Press `Ctrl+B t` to delegate. Enter a short task name, choose `codex` or `claude`, choose the checkout, type the task and confirm with `y`. The default creates an isolated branch from the current commit. Type `here` only when the agent should see the current files, including uncommitted work.
+4. Press `Ctrl+B d` to monitor agents. Select one with `j` or `k`. Press `Enter` to visit its live pane or `o` for searchable recent output. The first launch in a project may ask you to sign in or confirm trust.
+5. In the dashboard press `g` to inspect the selected agent’s changes in `Lazygit`. Press `q` to return. The first run can show a welcome screen.
+6. To run checks for an isolated task, focus its pane, press `Ctrl+B -` for a shell below it, and verify `pwd` and `git status --short --branch`. For a shared task, use the lower-left shell of the original layout. Run the project’s checks before integrating the changes.
+
+For a conversation beside your editor, press `Ctrl+B l` and run `codex` or `claude` manually in the right shell. The dashboard also detects manually started agents. `desk` alone never starts an agent.
 
 ## Workspace layout
 
@@ -49,6 +51,8 @@ Press `Ctrl+B` before each key in this table. The outer `tmux` tab bar uses `F12
 | Next key | Current behavior |
 | --- | --- |
 | `?` | Show active bindings. Press `/` to filter. |
+| `t` | Open the new task form. Confirm to launch a named agent and deliver one prompt. |
+| `d` | Open the live agent dashboard. Press `q` to close. |
 | `a` | Open the Go To picker for agents and terminals. |
 | `g` | Open `Lazygit` in the current checkout. Press `q` to close. |
 | `f` | Open `Yazi` at the pane directory. Use arrows to browse and `q` to close. This popup does not change the parent shell’s directory. |
@@ -112,6 +116,41 @@ Use normal mode. Press `Esc` to leave insert mode. In the action menu, type a fe
 
 ## Delegate a task
 
+**Name → agent → checkout → prompt → confirm.** Use `Ctrl+B t` in the project pane or run `desk task` in a Herdr shell. Enter a unique name such as `auth-tests`. Start it with a lowercase letter and use up to 32 lowercase letters, digits, underscores or hyphens. The default provider is `codex`. Type `claude` to choose Claude Code.
+
+| Checkout choice | Result | Best use |
+| --- | --- | --- |
+| Press `Enter` | Create a Herdr workspace and Git worktree on `desk/NAME` at the current commit. Uncommitted and untracked files stay behind. | Independent implementation tasks in parallel |
+| Type `here` | Open a new tab at the current path. The agent shares your actual files and local edits. | Inspect work in progress or work in an existing checkout |
+
+The new worktree needs a Git repository with at least one commit. The task form shows the source commit or the shared path before launch. A worktree separates files and branches. Agent permissions, network access and shared services still depend on the agent and project configuration. No work is merged, committed or removed by the launcher.
+
+### Command-line delegation
+
+Named commands launch immediately. Omit the prompt to type it interactively. For multiline instructions, pipe plain text to a named task. Avoid including secrets in prompts, which are passed to Herdr as command arguments.
+
+```sh
+desk task auth-tests "Add expiry tests for refresh tokens. Run them and report failures."
+desk task api-review --agent claude --here "Review local API changes. Report findings without editing."
+desk send auth-tests "Check the exact expiry boundary too." --wait
+```
+
+The two tasks above have different checkouts. To have a reviewer inspect an agent’s uncommitted changes, run the review with `--here` **from the agent’s checkout**. A request to avoid editing is a prompt instruction. Use the provider’s permission controls for enforced limits.
+
+| Command | Effect |
+| --- | --- |
+| `desk task --help` | Show launch options. |
+| `desk agents` / `desk list` | Open the live dashboard or print a compact status list. |
+| `desk read NAME --lines 80` | Read a recent snapshot. The default is 60 lines. |
+| `desk focus NAME` | Switch to that agent’s live terminal. |
+| `desk send NAME` | Enter a follow-up for an available agent. Working and blocked agents require attention in their own pane. |
+| `desk wait NAME` | Observe a settled or blocked state for up to two minutes. |
+| `--wait` on `task` or `send` | Observe the first settled or blocked state after submission. The agent can keep running after a timeout. |
+
+Use the agent name or the pane ID shown by `desk list` for an existing agent. A name lasts for the live agent session. The branch and files remain after the process exits. Reusing a name does not overwrite a branch.
+
+### Writing a useful prompt
+
 **Goal → permitted files → constraints → checks → handoff.** Start with one implementation agent. Give a second agent an independent question or a separate checkout if it will also edit files.
 
 > Trace how a refresh token reaches the authentication service. Cite the entry point, callers and relevant tests with file paths and line numbers. Leave the working tree unchanged. Flag any assumption you could not verify.
@@ -121,6 +160,22 @@ After you understand the scope, an implementation prompt can be more specific.
 > Implement refresh-token rotation in the authentication package and its tests. Keep the public API unchanged. Stop and ask if a database migration is necessary. Run the package tests. Report changed files, checks and failures, and remaining risks. Leave changes uncommitted for review.
 
 For parallel edits, a `Git worktree` gives each agent a separate checkout and branch. Verify the checkout with `pwd` and `git status --short --branch` before assigning work. Use `herdr worktree list` to see worktree workspaces. Separate checkouts can still share databases, ports and external services.
+
+## Agent dashboard
+
+Open `Ctrl+B d` or run `desk agents`. The dashboard refreshes about every two seconds. Blocked agents appear first. It shows the current session’s agents, selected checkout, local Git status and recent terminal output.
+
+| Key | Dashboard action |
+| --- | --- |
+| `j`, `k` or arrows | Move down or up and preview that agent’s output. |
+| `Enter` | Close the dashboard and focus the selected live agent pane. |
+| `o` | Read up to 500 recent lines in `less`. Search with `/`, repeat with `n`, return with `q`. |
+| `g` | Open `Lazygit` in the selected agent’s directory. Press `q` to return. Outside the dashboard, `Ctrl+B g` uses the focused pane. |
+| `b` | Show blocked agents only. Press again for all agents. |
+| `r` | Refresh immediately. |
+| `q` or `Esc` | Close the dashboard and leave agents running. |
+
+The changed-path count describes the local checkout. A clean checkout can still contain commits that differ from the base branch. The `done` state means the agent has settled. Inspect the diff and test results to assess the work.
 
 ## Read agent output
 
@@ -156,6 +211,10 @@ Open untracked files separately. A normal `git diff` omits them. If the agent al
 | Symptom | Remedy |
 | --- | --- |
 | `desk` is unknown | Run `~/.local/bin/desk help`. Start a new shell to load the configured path. |
+| A launch says the task was not sent | Open `Ctrl+B a`, focus the named pane and finish the requested setup. When ready, use `desk send NAME` from a shell and enter the original task. |
+| Prompt delivery is uncertain | Inspect `desk read NAME` or the live pane before sending again. A timeout can occur after delivery. |
+| A name or branch exists | Use `desk send NAME` for an existing agent. Choose a different name for a new branch. |
+| No agents appear | Check the current Herdr session and the dashboard’s blocked-only filter. Use `Ctrl+B a` to find ordinary shells or agents awaiting setup. |
 | The wrong tool responds to `Ctrl+B` | Check the active tab. Use the first `Herdr` tab. Press `Ctrl+B Shift+R` to reload its configuration. |
 | Old editor shortcuts still work | Open a new `Neovim` process after saving your work. Existing editors keep their previous mappings. |
 | The popup shows the wrong directory | Confirm the active pane’s path. Run `desk git` or `desk files` from the intended directory. |
@@ -164,6 +223,8 @@ Open untracked files separately. A normal `git diff` omits them. If the agent al
 ## Maintaining the manual
 
 The launcher is `~/.local/bin/desk`. The workspace bindings live in `~/.config/herdr/config.toml`. Editor actions and their searchable menu share one table in `~/.config/nvim/lua/keys/terminal_os.lua`. Update the tables here after changing bindings. Use `desk help` for the standalone commands.
+
+The agent controls live in `~/.local/lib/terminal-os/agents.py`. The pre-delegation launcher and Herdr configuration are backed up in `/Users/mini/.local/state/terminal-os/before-agents-SiEPfYG3`. Launch, prompt delivery, blocked-state handling and review were checked with a local stand-in agent in a disposable session. Provider authentication and real model responses were outside that test.
 
 The first build was checked in a disposable `tmux` and `Herdr` workspace with a sample Git project. The previous configuration files are in `/Users/mini/.local/state/terminal-os/before-2LxkHE9j`. The existing outer tab bar and macOS window shortcuts are unchanged.
 
